@@ -27,7 +27,7 @@ sudo apt install ffmpeg xclip libnotify-bin
 ## Install
 
 ```bash
-git clone https://github.com/NielsonZoltan/voice-toggle.git
+git clone https://github.com/lardahle/voice-toggle.git
 cd voice-toggle
 bash install.sh
 ```
