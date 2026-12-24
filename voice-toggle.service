@@ -1,0 +1,15 @@
+[Unit]
+Description=Voice toggle key listener (Right Ctrl -> Whisper)
+After=graphical-session.target
+
+[Service]
+ExecStart=INSTALL_DIR/venv/bin/python3 INSTALL_DIR/voice-listener.py
+Restart=on-failure
+RestartSec=3
+Environment=DISPLAY=:1
+Environment=XAUTHORITY=/run/user/1000/gdm/Xauthority
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+
+[Install]
+WantedBy=default.target

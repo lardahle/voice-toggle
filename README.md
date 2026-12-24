@@ -1,0 +1,53 @@
+# voice-toggle
+
+Press a key, speak, press again. Transcribed text lands in your clipboard.
+
+Local-only voice-to-text using [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (CTranslate2). No cloud, no GUI, no bloat.
+
+## How it works
+
+1. **Right Ctrl** starts recording via PulseAudio/PipeWire
+2. **Right Ctrl** again stops recording
+3. faster-whisper transcribes the audio (~1-2s on CPU)
+4. Result is copied to clipboard via xclip
+5. Desktop notification shows the transcription
+
+## Requirements
+
+- Linux with X11 (Wayland support is possible but untested)
+- PulseAudio or PipeWire (with pulse compatibility)
+- Python 3.10+
+- ffmpeg, xclip, libnotify (notify-send)
+
+```bash
+# Debian/Ubuntu
+sudo apt install ffmpeg xclip libnotify-bin
+```
+
+## Install
+
+```bash
+git clone https://github.com/NielsonZoltan/voice-toggle.git
+cd voice-toggle
+bash install.sh
+```
+
+The installer creates a venv, downloads the Whisper model (~150MB on first run), and sets up a systemd user service.
+
+## Configuration
+
+- **Trigger key**: Edit `voice-listener.py` to change from `Key.ctrl_r` to any key pynput supports
+- **Model**: Edit `transcribe.py` to change `MODEL_SIZE` (options: `tiny.en`, `base.en`, `small.en`, `medium.en`, `large-v3`)
+- **Language**: Edit `transcribe.py` to change `language="en"` or remove it for auto-detect
+
+## Uninstall
+
+```bash
+systemctl --user disable --now voice-toggle.service
+rm ~/.config/systemd/user/voice-toggle.service
+systemctl --user daemon-reload
+```
+
+## License
+
+MIT
