@@ -1,0 +1,5 @@
+faster-whisper
+pynput
+sounddevice
+pyperclip
+av<19  # faster-whisper still passes metadata_errors, removed in av 19

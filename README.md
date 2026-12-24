@@ -34,6 +34,18 @@ bash install.sh
 
 The installer creates a venv, downloads the Whisper model (~150MB on first run), and sets up a systemd user service.
 
+## Windows
+
+Needs Python 3.10+ from python.org. No ffmpeg.
+
+```powershell
+git clone https://github.com/lardahle/voice-toggle.git
+cd voice-toggle
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+This runs `voice-toggle-win.py` in the background and at every sign-in. Beeps replace the notifications: high = listening, low = stopped, two = text copied, long low = nothing recognized. Recording stops by itself after 5 minutes. Remove it with `install.ps1 -Uninstall`. Key and model are set in `voice-toggle-win.py`.
+
 ## Configuration
 
 - **Trigger key**: Edit `voice-listener.py` to change from `Key.ctrl_r` to any key pynput supports
