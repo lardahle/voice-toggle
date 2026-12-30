@@ -52,6 +52,12 @@ This runs `voice-toggle-win.py` in the background and at every sign-in. Beeps re
 - **Model**: Edit `transcribe.py` to change `MODEL_SIZE` (options: `tiny.en`, `base.en`, `small.en`, `medium.en`, `large-v3`)
 - **Language**: Edit `transcribe.py` to change `language="en"` or remove it for auto-detect
 
+## Transcription TODOs
+
+- [ ] Add a local command to transcribe saved recordings without using the hotkey.
+- [ ] Export timestamped speaker turns with anonymous labels such as Speaker 1 and Speaker 2.
+- [ ] Support optional per-recording speaker names after review, and keep uncertain labels visible.
+
 ## Uninstall
 
 ```bash
